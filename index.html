@@ -579,18 +579,16 @@
             }
         }
 
-        // 點擊月曆某一天，自動將該日期填入左側表單
-        function selectDateForForm(dateStr) {
-            const dateInput = document.getElementById('shift-date');
-            dateInput.value = dateStr;
-            
-            // 高亮提示表單日期欄位
-            dateInput.classList.add('ring-2', 'ring-indigo-500', 'bg-indigo-50/40');
-            setTimeout(() => {
-                dateInput.classList.remove('ring-2', 'ring-indigo-500', 'bg-indigo-50/40');
-            }, 600);
-
+        // 點擊人員標籤，快速帶入排班姓名欄位
+        function fillStaffName(name) {
             const nameInput = document.getElementById('staff-name');
+            nameInput.value = name;
+            nameInput.classList.add('ring-2', 'ring-indigo-500', 'bg-indigo-50/40');
+            setTimeout(() => {
+                nameInput.classList.remove('ring-2', 'ring-indigo-500', 'bg-indigo-50/40');
+            }, 500);
+        }
+
         // 點擊月曆某一天，自動將該日期填入上方表單並高亮選取狀態
         function selectDateForForm(dateStr) {
             selectedDateStr = dateStr;
@@ -621,6 +619,20 @@
                 viewYear = y;
                 viewMonth = m - 1;
             }
+            renderAll();
+        }
+
+        // 切換月份
+        function changeMonth(delta) {
+            viewMonth += delta;
+            if (viewMonth > 11) {
+                viewMonth = 0;
+                viewYear += 1;
+            } else if (viewMonth < 0) {
+                viewMonth = 11;
+                viewYear -= 1;
+            }
+            syncFormDateToViewMonth();
             renderAll();
         }
 
